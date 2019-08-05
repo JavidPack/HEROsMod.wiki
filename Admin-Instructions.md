@@ -8,7 +8,7 @@ There are several ways to become admin. The easiest way is to be the first user 
 This method is simple. Simply join your server before inviting friends and register a username with HEROs Mod. This method usually works, but sometimes people forget their username or their friends join their multiplayer session before them. 
 
 ## Auth Code
-In the multiplayer console, you can type "HEROsAdmin" into the console and you will be provided a code to use in-game. Follow the instructions and you will become Admin.  This method requires you to start the server manually instead of using "Host and Play", if you do not want to do that, read below.  
+In the multiplayer console, you can type "HEROsAdmin" into the console and you will be provided a code to use in-game. To see the multiplayer console, either launch the tModLoaderServer.exe manually or if you are on 0.11.3+, you can set Show Server Console to On while starting Host and Play: [example](https://i.imgur.com/nfhC1GH.png). Follow the instructions and you will become Admin.  This method requires you to start the server manually instead of using "Host and Play", if you do not want to do that, read below.  
 ![](https://i.imgur.com/S7iW3lm.png)    
 ![](https://i.imgur.com/E3esTtE.png)    
 
