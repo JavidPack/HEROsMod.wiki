@@ -1,6 +1,8 @@
 # Mod.Call Features
 HEROsMod provides `Mod.Call` functionality to allow modders to integrate with utilize various of the mod. The main feature to integrate with is the permission management system. Modders can add permissions that will be managed automatically in multiplayer. Modders can add buttons to the hotbar menu that allow for easy access to actions dictated by the modder. Modders can also check existing permissions to create logic that will piggyback off of the permissions the user has. 
 
+Another integration is adding new categories to the Item Browser, most typically used for adding weapon classes.
+
 In addition, modders can trigger the hotbar to hide itself. Finally, modders can piggy back off of God Mode being active.
 
 `Mod.Call` allows for mods to communicate with each other and cooperate, more info on `Mod.Call` can be learned from the [tModLoader wiki](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#call-aka-modcall-intermediate). This guide will go through each `Mod.Call` pattern and corresponding arguments in detail below.
@@ -25,8 +27,12 @@ Adds a button to the mod extensions menu. The texture should be 38x38 and have a
 `"HideHotbar"`    
 Collapses the hotbar, used in `CheatSheet` to hide the HEROsMod hotbar when the `CheatSheet` hotbar is expanded.
 
-### "RegisterGodModeCallback"
-`"RegisterGodModeCallback", Action<bool> GodModeCallback`    
+### AddItemCategory
+`"AddItemCategory", string name, string parent, Predicate<Item> belongs`     
+Adds an item category with the given `name` displayed in the Item Browser tool. If `parent` is null or empty, the category will be added to the main listing in the Item Browser. If `Parent` matches an existing category, this category will be a sub-category. Existing categories can be found on [ItemBrowser.cs](https://github.com/JavidPack/HEROsMod/blob/1.4/UIKit/UIComponents/ItemBrowser.cs#L558). `belongs` should return true if the provided `Item` belongs to the category. This is useful for adding weapon classes.
+
+### RegisterGodModeCallback
+`"RegisterGodModeCallback", Action<bool> GodModeCallback` (This Call added in v0.3.9 for 1.3 and v0.4.5 for 1.4)    
 Registers a callback to be called each update. The callback will provide a bool representing the current state of the local players GodMode. You'll want to store the result, then use that result in your logic to max out other stats desirable when in GodMode. You'll also want to set the stored state back to false in Mod.Unload in the case that HEROsMod is unloaded but your mod isn't.
 
 # Weak Reference Approach
@@ -41,5 +47,49 @@ The following examples can be used as guides:
 * [Antisocial](https://github.com/JavidPack/Antisocial) - Adds a permission that is used to control who can update a ServerSide scoped ModConfig, limiting who can change how many social slots will give stat boosts
 * [Cheat Sheet](https://github.com/JavidPack/CheatSheet) - Adds a bunch of permissions and makes all the mod tools dependent on the permission system
 
+### AddItemCategory
+* Thorium uses this to add a "Bard" sub-category for the Bard weapon class nested in the "Weapons" category:
+```cs
+HEROsMod.Call("AddItemCategory", "Bard", "Weapons",
+(Predicate<Item>)((Item item) =>
+{
+   return item.damage > 0 && item.modItem is BardItem;
+}));
+```
+
 ### RegisterGodModeCallback
 * Thorium will use this in the future to max out the some class specific resources
+
+```cs
+private static void DoHEROsModSupport()
+{
+    Mod HEROsMod = ModLoader.GetMod("HEROsMod");
+    if (HEROsMod != null && HEROsMod.Version >= new Version(0, 3, 9)) // This Call added in v0.3.9 for 1.3 and v0.4.5 for 1.4
+    {
+        HEROsMod.Call("RegisterGodModeCallback", (Action<bool>)HEROsModGodMode);
+    }
+}
+
+private static void HEROsModGodMode(bool enabled)
+{
+    ResourcePlayer.godMode = enabled;
+}
+
+public class ResourcePlayer : ModPlayer
+{
+    public static bool godMode; //Set to false in unload
+
+    public const int defaultResourceMax = 10;
+
+    public int resourceMax = defaultResourceMax;
+    public int resource = defaultResourceMax;
+
+    public override void PreUpdate()
+    {
+        if (godMode)
+        {
+            resource = resourceMax;
+        }
+    }
+}
+```
