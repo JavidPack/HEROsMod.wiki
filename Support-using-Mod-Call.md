@@ -27,7 +27,7 @@ Collapses the hotbar, used in `CheatSheet` to hide the HEROsMod hotbar when the 
 
 ### "RegisterGodModeCallback"
 `"RegisterGodModeCallback", Action<bool> GodModeCallback`    
-Registers a callback to be called each update. The callback will provide a bool representing the current state of the local players GodMode. You'll want to store the result, then use that result in your logic to max out other stats desirable when in GodMode.
+Registers a callback to be called each update. The callback will provide a bool representing the current state of the local players GodMode. You'll want to store the result, then use that result in your logic to max out other stats desirable when in GodMode. You'll also want to set the stored state back to false in Mod.Unload in the case that HEROsMod is unloaded but your mod isn't.
 
 # Weak Reference Approach
 Yet to be implemented.
