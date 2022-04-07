@@ -53,17 +53,18 @@ The following examples can be used as guides:
 HEROsMod.Call("AddItemCategory", "Bard", "Weapons",
 (Predicate<Item>)((Item item) =>
 {
+   // This code would need to be adapted to however you identify your weapon classes
    return item.damage > 0 && item.modItem is BardItem;
 }));
 ```
 
 ### RegisterGodModeCallback
-* Thorium will use this in the future to max out the some class specific resources
+* Thorium will use this in the future to max out some class specific resources
 
 ```cs
 private static void DoHEROsModSupport()
 {
-    Mod HEROsMod = ModLoader.GetMod("HEROsMod");
+    Mod HEROsMod = ModLoader.GetMod("HEROsMod"); // 1.4 code would use TryGetMod instead
     if (HEROsMod != null && HEROsMod.Version >= new Version(0, 3, 9)) // This Call added in v0.3.9 for 1.3 and v0.4.5 for 1.4
     {
         HEROsMod.Call("RegisterGodModeCallback", (Action<bool>)HEROsModGodMode);
