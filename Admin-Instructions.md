@@ -2,18 +2,18 @@
 Admin is the highest role available while playing with HEROs Mod in multiplayer. It grants permission to use any tool. This role is always available.
 
 # How to Become Admin
-There are several ways to become admin. The easiest way is to be the first user to register with HEROs Mod. The next way is to access the server console and use the auth code in game. The final way is to just edit the HEROsModDatabase.json file and set a user to the -1 group. Of course, if another user is admin, they can easily just change a users permission group to admin as well.
+There are several ways to become admin. The easiest way is to be the first user to register with HEROs Mod. The next way is to access the server console and use the auth code in game. The final way is to just edit the `HEROsModDatabase.json` file and set a user to the -1 group. Of course, if another user is admin, they can easily just change a users permission group to admin as well.
 
 ## First User Method
 This method is simple. Simply join your server before inviting friends and register a username with HEROs Mod. This method usually works, but sometimes people forget their username or their friends join their multiplayer session before them. 
 
 ## Auth Code
-In the multiplayer console, you can type "HEROsAdmin" into the console and you will be provided a code to use in-game. To see the multiplayer console, either launch the tModLoaderServer.exe manually or if you are on 0.11.3+, you can set Show Server Console to On while starting Host and Play: [example](https://i.imgur.com/nfhC1GH.png). Follow the instructions and you will become Admin.  This method requires you to start the server manually instead of using "Host and Play", if you do not want to do that, read below.  
+In the multiplayer console, you can type "HEROsAdmin" into the console and you will be provided a code to use in-game. To see the multiplayer console, either launch `start-tModLoaderServer.bat` manually or you can set Show Server Console to On while starting Host and Play: [example](https://i.imgur.com/nfhC1GH.png). Follow the instructions and you will become Admin.  If this doesn't work, read below.  
 ![](https://i.imgur.com/S7iW3lm.png)    
 ![](https://i.imgur.com/E3esTtE.png)    
 
 ## Edit HEROsModDatabase.json
-As a last resort, you can edit `HEROsModDatabase.json`. First, make sure Terraria and your server are closed. Then, navigate to `%UserProfile%\Documents\My Games\Terraria\ModLoader\` and open up `HEROsModDatabase.json` in a text editor. Simply find the user you want to promote to admin and change their group to -1. Save, start up the server, and log in. You should be admin now.    
+As a last resort, you can edit `HEROsModDatabase.json`. First, make sure Terraria and your server are closed. Then, navigate to `%UserProfile%\Documents\My Games\Terraria\tModLoader\` and open up `HEROsModDatabase.json` in a text editor. Simply find the user you want to promote to admin and change their group to -1. Save, start up the server, and log in. You should be admin now.    
 ![](https://thumbs.gfycat.com/AlarmingMeaslyAtlanticblackgoby-size_restricted.gif)
 
 ## Have another Admin grant Admin group
