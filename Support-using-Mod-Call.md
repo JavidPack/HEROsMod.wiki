@@ -59,7 +59,7 @@ HEROsMod.Call("AddItemCategory", "Bard", "Weapons",
 ```
 
 ### RegisterGodModeCallback
-* Thorium will use this in the future to max out some class specific resources
+* Thorium is using this in the future to max out some class specific resources
 
 ```cs
 private static void DoHEROsModSupport()
