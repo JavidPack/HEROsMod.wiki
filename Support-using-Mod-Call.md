@@ -48,7 +48,7 @@ The following examples can be used as guides:
 * [Cheat Sheet](https://github.com/JavidPack/CheatSheet) - Adds a bunch of permissions and makes all the mod tools dependent on the permission system
 
 ### AddItemCategory
-* Thorium is using this to add a "Bard" sub-category for the Bard weapon class nested in the "Weapons" category:
+* Thorium uses this to add a "Bard" sub-category for the Bard weapon class nested in the "Weapons" category:
 ```cs
 HEROsMod.Call("AddItemCategory", "Bard", "Weapons",
 (Predicate<Item>)((Item item) =>
@@ -59,7 +59,7 @@ HEROsMod.Call("AddItemCategory", "Bard", "Weapons",
 ```
 
 ### RegisterGodModeCallback
-* Thorium is using this in the future to max out some class specific resources
+* Thorium uses this to max out some class specific resources
 
 ```cs
 private static void DoHEROsModSupport()
