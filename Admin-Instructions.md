@@ -17,7 +17,7 @@ As a last resort, you can edit `HEROsModDatabase.json`. First, make sure Terrari
 ![](https://thumbs.gfycat.com/AlarmingMeaslyAtlanticblackgoby-size_restricted.gif)
 
 ### Delete HEROsModDatabase.json
-You can delete the `HEROsModDatabase.json` file instead to reset things. When the server is then launched, the [first user to join](#first-user-method) will then become admin.
+You can delete the `HEROsModDatabase.json` file instead to start fresh. All users, regions, permissions, etc will be reset. When the server is then launched, the [first user to join](#first-user-method) will then become admin.
 
 ## Have another Admin grant Admin group
 In game, simply use the "View Connected Players" tool, click on the user you wish to promote, then use the dropdown menu to assign them the Admin group.    
